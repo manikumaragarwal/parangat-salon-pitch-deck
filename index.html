@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transforming Presence into Profit | Digital Strategy 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    /* === VIEWPORT FITTING: MANDATORY BASE STYLES === */
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: #0f0f0f;
+      color: #e8e4df;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-height: 100%;
+      overflow: hidden;
+      padding: var(--slide-padding);
+      position: relative;
+      z-index: 2;
+    }
+
+    :root {
+      --bg-primary: #0f0f0f;
+      --text-primary: #e8e4df;
+      --text-secondary: #9a9590;
+      --accent-warm: #d4a574;
+      --accent-pink: #e8b4b8;
+      --accent-mint: #a8d4c4;
+      --accent-lavender: #9b8dc4;
+
+      --title-size: clamp(2rem, 6vw, 4.5rem);
+      --h2-size: clamp(1.5rem, 4vw, 3rem);
+      --h3-size: clamp(1.1rem, 2.5vw, 1.75rem);
+      --body-size: clamp(0.9rem, 1.5vw, 1.2rem);
+      --small-size: clamp(0.7rem, 1vw, 0.9rem);
+
+      --slide-padding: clamp(2rem, 8vw, 6rem);
+      --content-gap: clamp(1rem, 3vw, 3rem);
+      --element-gap: clamp(0.5rem, 1.5vw, 1.5rem);
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* === BACKGROUND SHAPES === */
+    .background-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      filter: blur(100px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      animation: float 25s infinite alternate ease-in-out;
+    }
+
+    .shape-1 {
+      width: 40vw;
+      height: 40vw;
+      background: var(--accent-pink);
+      top: -10%;
+      right: -10%;
+      animation-delay: -2s;
+    }
+
+    .shape-2 {
+      width: 35vw;
+      height: 35vw;
+      background: var(--accent-mint);
+      bottom: -10%;
+      left: -10%;
+      animation-delay: -5s;
+    }
+
+    .shape-3 {
+      width: 30vw;
+      height: 30vw;
+      background: var(--accent-lavender);
+      top: 30%;
+      left: 15%;
+      animation-delay: -8s;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      100% {
+        transform: translate(50px, 50px) rotate(15deg) scale(1.1);
+      }
+    }
+
+    /* === TYPOGRAPHY === */
+    h1,
+    h2,
+    .display-font {
+      font-family: 'Cormorant', serif;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: var(--h3-size);
+    }
+
+    em {
+      font-style: italic;
+      color: var(--accent-warm);
+      font-weight: 400;
+    }
+
+    .label {
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-size: var(--small-size);
+      color: var(--text-secondary);
+      margin-bottom: var(--element-gap);
+      display: block;
+    }
+
+    /* === ANIMATIONS === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s var(--ease-out-expo), transform 1.2s var(--ease-out-expo);
+    }
+
+    .visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 {
+      transition-delay: 0.1s;
+    }
+
+    .stagger-2 {
+      transition-delay: 0.2s;
+    }
+
+    .stagger-3 {
+      transition-delay: 0.3s;
+    }
+
+    .stagger-4 {
+      transition-delay: 0.4s;
+    }
+
+    .stagger-5 {
+      transition-delay: 0.5s;
+    }
+
+    .stagger-6 {
+      transition-delay: 0.6s;
+    }
+
+    /* === LAYOUT COMPONENTS === */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--content-gap);
+      align-items: start;
+    }
+
+    .three-column {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--content-gap);
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent-warm), transparent);
+      margin-top: 0;
+      flex-shrink: 0;
+    }
+
+    .feature-text h4 {
+      font-size: var(--h3-size);
+      margin: 0 0 0.5rem 0;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .feature-text p {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* === STAT CARDS === */
+    .stat-card {
+      padding: 2rem;
+      border-left: 1px solid rgba(212, 165, 116, 0.3);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 8px;
+    }
+
+    .stat-value {
+      font-family: 'Cormorant', serif;
+      font-size: var(--h2-size);
+      color: var(--accent-warm);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: var(--small-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    /* === TABLE STYLES === */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 1rem;
+      font-family: 'Cormorant', serif;
+      font-size: var(--h3-size);
+      border-bottom: 1px solid var(--accent-warm);
+      color: var(--accent-warm);
+      font-weight: 400;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: var(--body-size);
+      color: var(--text-secondary);
+    }
+
+    /* === DIVIDERS === */
+    .divider {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--accent-warm), transparent);
+      margin: var(--element-gap) 0;
+    }
+
+    .horizontal-divider {
+      height: 1px;
+      width: 100px;
+      background: var(--accent-warm);
+      margin: var(--element-gap) 0;
+    }
+
+    /* === CTA BUTTON === */
+    .cta-button {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--accent-warm);
+      color: var(--accent-warm);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: var(--small-size);
+      margin-top: var(--content-gap);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .cta-button:hover {
+      background: var(--accent-warm);
+      color: #0f0f0f;
+    }
+
+    /* === NAVIGATION === */
+    .nav-dots {
+      position: fixed;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: var(--accent-warm);
+      transform: scale(1.5);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+
+      .three-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-height: 700px) {
+      :root {
+        --slide-padding: clamp(1.5rem, 6vw, 3rem);
+        --content-gap: clamp(0.75rem, 2vw, 1.5rem);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="nav-dots">
+    <div class="dot active" data-slide="0"></div>
+    <div class="dot" data-slide="1"></div>
+    <div class="dot" data-slide="2"></div>
+    <div class="dot" data-slide="3"></div>
+    <div class="dot" data-slide="4"></div>
+    <div class="dot" data-slide="5"></div>
+    <div class="dot" data-slide="6"></div>
+    <div class="dot" data-slide="7"></div>
+  </div>
+
+  <div class="background-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Slide 1: Title -->
+  <section class="slide" id="slide-0">
+    <div class="slide-content" style="text-align: center; align-items: center;">
+      <span class="label reveal">Digital Strategy 2026</span>
+      <div class="divider reveal stagger-1"></div>
+      <h1 class="reveal stagger-2">Transforming Presence <br><em>into Profit</em></h1>
+      <p class="reveal stagger-3" style="max-width: 700px; color: var(--text-secondary); margin-top: 2rem;">A
+        High-Conversion Partnership Strategy for Luxury Salon, Academy & Apparel Brands. Built for bold founders who
+        demand results.</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: The Audit -->
+  <section class="slide" id="slide-1">
+    <div class="slide-content">
+      <span class="label reveal">The Audit</span>
+      <h2 class="reveal stagger-1">The <em>Visibility</em> Gap</h2>
+      <div class="horizontal-divider reveal stagger-2"></div>
+      <p class="reveal stagger-3" style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 800px;">Your
+        current content strategy is blocked by five critical "Growth Blockers" that prevent your brand from reaching its
+        full potential:</p>
+
+      <div class="two-column reveal stagger-4">
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>Narrative Void</h4>
+              <p>Lack of storytelling; content feels transactional rather than aspirational. Your audience doesn't
+                connect emotionally.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>Aural Friction</h4>
+              <p>High background noise and "dead air" reducing viewer retention. Audio quality directly impacts
+                algorithm performance.</p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>Technical Gaps</h4>
+              <p>Inconsistent branding, poor transitions, and slow pacing. Professional production standards are not
+                being met.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>Conversion Leak</h4>
+              <p>Scripts are too "educational" and lack strategic sales-focus. You're informing, not converting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: The Three-Dimensional Strategy -->
+  <section class="slide" id="slide-2">
+    <div class="slide-content">
+      <span class="label reveal">The Strategy</span>
+      <h2 class="reveal stagger-1">A Content <em>Ecosystem</em></h2>
+      <div class="horizontal-divider reveal stagger-2"></div>
+      <p class="reveal stagger-3" style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 800px;">Moving
+        from separate entities to a unified "Triple Threat" engine where each dimension amplifies the others:</p>
+
+      <div class="three-column reveal stagger-4">
+        <div class="stat-card">
+          <span class="stat-value">Salon</span>
+          <span class="stat-label">The Anchor</span>
+          <p>High-margin luxury services driving brand prestige and aesthetic authority. The foundation of your empire.
+          </p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">Academy</span>
+          <span class="stat-label">The Authority</span>
+          <p>Monetizing expertise and building a community of loyal professionals. Education as a revenue stream.</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">Clothing</span>
+          <span class="stat-label">The Lifestyle</span>
+          <p>Limited drops that complete the "New Look" identity. Exclusive, collectible, and highly profitable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: The 20-Reel Content Skeleton -->
+  <section class="slide" id="slide-3">
+    <div class="slide-content">
+      <span class="label reveal">Production</span>
+      <h2 class="reveal stagger-1">The 20-Reel <em>Skeleton</em></h2>
+      <div class="horizontal-divider reveal stagger-2"></div>
+      <p class="reveal stagger-3" style="color: var(--text-secondary); margin-bottom: 2rem;">Authority-led approach
+        designed to convert viewers into clients, students, or customers:</p>
+
+      <div class="two-column reveal stagger-4">
+        <div>
+          <h3 style="color: var(--accent-warm); margin-bottom: 1rem;">Problem/Solution Framework</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">Each reel opens with a pain point your audience
+            faces, then delivers the solution with cinematic production and strategic CTAs. This proven structure
+            maximizes conversion.</p>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>2-Second Cut Rule</h4>
+              <p>High-speed editing to maximize attention retention. No scene lingers longer than necessary.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>Multi-Angle Mastery</h4>
+              <p>Cinematic production across all 3 brand dimensions. Professional, cohesive, unmistakable.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>Audio Mastering</h4>
+              <p>Studio-quality voiceovers and trending custom audio. Sound design is half the experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: The Weekly Rhythm -->
+  <section class="slide" id="slide-4">
+    <div class="slide-content">
+      <span class="label reveal">Execution</span>
+      <h2 class="reveal stagger-1">The Weekly <em>Rhythm</em></h2>
+      <div class="horizontal-divider reveal stagger-2"></div>
+      <p class="reveal stagger-3" style="color: var(--text-secondary); margin-bottom: 1.5rem;">A "Weighted Rotation"
+        calendar ensuring all 3 dimensions get visibility and engagement:</p>
+
+      <div class="reveal stagger-4">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Primary Focus</th>
+              <th>Content Type</th>
+              <th>Dimension</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mon / Thu</strong></td>
+              <td>Luxury Experience</td>
+              <td>Before & After, Testimonials</td>
+              <td>The Salon</td>
+            </tr>
+            <tr>
+              <td><strong>Tue / Fri</strong></td>
+              <td>Expert Insights</td>
+              <td>Tutorials, Tips & Tricks</td>
+              <td>The Academy</td>
+            </tr>
+            <tr>
+              <td><strong>Wed / Sat</strong></td>
+              <td>Collection Drops</td>
+              <td>Product Reveals, Styling</td>
+              <td>Clothing Line</td>
+            </tr>
+            <tr>
+              <td><strong>Sunday</strong></td>
+              <td>The "Bold Founder"</td>
+              <td>Personal Story, BTS</td>
+              <td>Brand Authority</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Tech & Automation -->
+  <section class="slide" id="slide-5">
+    <div class="slide-content">
+      <span class="label reveal">Innovation</span>
+      <h2 class="reveal stagger-1">The <em>n8n</em> Advantage</h2>
+      <div class="horizontal-divider reveal stagger-2"></div>
+      <p class="reveal stagger-3" style="color: var(--text-secondary); margin-bottom: 2rem;">Advanced automation
+        workflows that feel human, boosting visibility without manual labor:</p>
+
+      <div class="two-column reveal stagger-4">
+        <div>
+          <h3 style="color: var(--accent-warm); margin-bottom: 1rem;">Algorithmic Acceleration</h3>
+          <p style="color: var(--text-secondary); line-height: 1.6;">We use n8n workflows to automate high-level
+            engagement that feels human, boosting your visibility without the manual labor. The algorithm rewards
+            consistent, authentic interaction.</p>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>20+ Daily Engagements</h4>
+              <p>Human-like comments on target authority accounts. Strategic, relevant, never spammy.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>DM Management</h4>
+              <p>Automated initial response flows to capture leads instantly. No missed opportunities.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"></div>
+            <div class="feature-text">
+              <h4>Sentiment Analysis</h4>
+              <p>AI-driven monitoring of brand perception and trends. Stay ahead of the conversation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: The Deliverables -->
+  <section class="slide" id="slide-6">
+    <div class="slide-content">
+      <span class="label reveal">Investment</span>
+      <h2 class="reveal stagger-1">Monthly <em>Deliverables</em></h2>
+      <div class="horizontal-divider reveal stagger-2"></div>
+      <p class="reveal stagger-3" style="color: var(--text-secondary); margin-bottom: 2rem;">Here's exactly what you get
+        every month:</p>
+
+      <div class="three-column reveal stagger-4">
+        <div class="stat-card">
+          <span class="stat-value">20</span>
+          <span class="stat-label">Cinematic Reels</span>
+          <p>Multi-angle, 2-second cuts, professional audio mastering. Ready to convert.</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">120</span>
+          <span class="stat-label">Strategic Stories</span>
+          <p>4 per day: Engagement, BTS, Social Proof, Direct CTA. Consistent presence.</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">4</span>
+          <span class="stat-label">Influencer Collabs</span>
+          <p>Authority partnerships to expand reach. Vetted, aligned, high-impact.</p>
+        </div>
+      </div>
+
+      <div class="reveal stagger-5" style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="feature-item">
+          <div class="feature-icon"></div>
+          <div class="feature-text">
+            <h4>Full Brand Kit</h4>
+            <p>Templates, colors, fonts, and guidelines. Consistency across all platforms.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"></div>
+          <div class="feature-text">
+            <h4>Automated Engagement</h4>
+            <p>n8n workflows for 20+ daily interactions. Algorithmic advantage built in.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Closing -->
+  <section class="slide" id="slide-7">
+    <div class="slide-content" style="text-align: center; align-items: center;">
+      <span class="label reveal">The Partnership</span>
+      <h2 class="reveal stagger-1" style="font-size: var(--title-size);">A Brand as <em>Bold</em> <br>as its Founder
+      </h2>
+      <div class="divider reveal stagger-2"></div>
+      <p class="reveal stagger-3" style="max-width: 700px; color: var(--text-secondary); margin-top: 2rem;">Ready to
+        transform your digital presence into a high-performance profit engine? Let's build something extraordinary
+        together.</p>
+
+      <div class="reveal stagger-4"
+        style="margin-top: 3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+        <div>
+          <h4 style="color: var(--accent-warm); margin-bottom: 0.75rem; font-size: var(--h3-size);">Timeline</h4>
+          <p style="color: var(--text-secondary);">30-day strategy sprint to launch. Fast execution, zero delays.</p>
+        </div>
+        <div>
+          <h4 style="color: var(--accent-warm); margin-bottom: 0.75rem; font-size: var(--h3-size);">Results</h4>
+          <p style="color: var(--text-secondary);">Measurable ROI within 60 days. Data-driven optimization ongoing.</p>
+        </div>
+        <div>
+          <h4 style="color: var(--accent-warm); margin-bottom: 0.75rem; font-size: var(--h3-size);">Support</h4>
+          <p style="color: var(--text-secondary);">Dedicated account management. Your success is our mission.</p>
+        </div>
+      </div>
+
+      <button class="cta-button reveal stagger-5">Launch Partnership</button>
+    </div>
+  </section>
+
+  <script>
+    // === INTERSECTION OBSERVER FOR ANIMATIONS ===
+    const observerOptions = {
+      threshold: 0.3
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          const slideId = entry.target.id.split('-')[1];
+          updateDots(slideId);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.slide').forEach(slide => {
+      observer.observe(slide);
+    });
+
+    // === NAVIGATION DOTS ===
+    const dots = document.querySelectorAll('.dot');
+    function updateDots(activeIndex) {
+      dots.forEach((dot, index) => {
+        if (index == activeIndex) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const slideId = dot.getAttribute('data-slide');
+        document.getElementById(`slide-${slideId}`).scrollIntoView({behavior: 'smooth'});
+      });
+    });
+
+    // === KEYBOARD NAVIGATION ===
+    window.addEventListener('keydown', (e) => {
+      const slides = document.querySelectorAll('.slide');
+      let currentSlide = 0;
+      slides.forEach((slide, index) => {
+        const rect = slide.getBoundingClientRect();
+        if (rect.top >= -50 && rect.top <= 50) currentSlide = index;
+      });
+
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (currentSlide < slides.length - 1) {
+          slides[currentSlide + 1].scrollIntoView({behavior: 'smooth'});
+        }
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (currentSlide > 0) {
+          slides[currentSlide - 1].scrollIntoView({behavior: 'smooth'});
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
